@@ -6,7 +6,7 @@
 	.paths = .{""},
 	.dependencies = .{
 		.glfw = .{
-			.url = "git+https://github.com/Techatrix/glfw.git#b82543305d439b2c6b4257eeeeaf5e22c1be1dcb",
+			.url = "https://github.com/Techatrix/glfw.git#b82543305d439b2c6b4257eeeeaf5e22c1be1dcb.tar.gz",
 			.hash = "glfw-3.5.1-yvF4PEbALwAuC1DMZZRdH5VPye6SiSxYgmnIAs0dhEbB",
 		},
 		.harfbuzz = .{
