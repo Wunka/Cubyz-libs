@@ -200,6 +200,7 @@ pub fn addVulkanApple(b: *std.Build, step: *std.Build.Step, c_lib: *std.Build.St
 	std.debug.assert(target.result.os.tag.isDarwin());
 
 	const headers = b.dependency("Vulkan-Headers", .{});
+
 	const loader = b.dependency("Vulkan-Loader", .{});
 
 	// NOTE(blackedout): The following build is taken from the Apple paths of the Vulkan loader's CMakeLists.
