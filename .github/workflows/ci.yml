@@ -21,17 +21,29 @@ jobs:
             exit 1;
           fi
   compilation_check:
-    runs-on: macos-latest
-    name: Compilation Check
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    name: Compilation Check (${{ matrix.os }})
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v3
       - run: echo "VERSION=$(grep -i "minimum_zig_version" build.zig.zon | cut -d'"' -f2)" >> $GITHUB_ENV
       - uses: mlugg/setup-zig@v2
         with:
           version: ${{ env.VERSION }}
-      - run: zig build -Dtarget=x86_64-linux-musl
-      - run: zig build -Dtarget=aarch64-linux-musl
-      - run: zig build -Dtarget=x86_64-windows-gnu
-      - run: zig build -Dtarget=aarch64-windows-gnu
-      - run: zig build -Dtarget=x86_64-macos-none
-      - run: zig build -Dtarget=aarch64-macos-none
+      - if: matrix.os == 'ubuntu-latest'
+        run: |
+          zig build -Dtarget=x86_64-linux-musl
+          zig build -Dtarget=aarch64-linux-musl
+      - if: matrix.os == 'windows-latest'
+        run: |
+          zig build -Dtarget=x86_64-windows-gnu
+          zig build -Dtarget=aarch64-windows-gnu
+      - if: matrix.os == 'macos-latest'
+        run: |
+          zig build -Dtarget=x86_64-macos-none
+          zig build -Dtarget=aarch64-macos-none
