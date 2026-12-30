@@ -2,7 +2,7 @@ name: Compilation and Format Check
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "wayland2-ci" ]
   pull_request:
     branches: [ "master" ]
 
